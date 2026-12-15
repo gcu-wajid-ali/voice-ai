@@ -39,10 +39,14 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [speechSupported, setSpeechSupported] = useState(true);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const finalSpeechRef = useRef('');
+  const interimSpeechRef = useRef('');
+  const shouldAutoRunRef = useRef(true);
 
   useEffect(() => {
     setSpeechSupported(Boolean(window.SpeechRecognition || window.webkitSpeechRecognition));
     return () => {
+      shouldAutoRunRef.current = false;
       recognitionRef.current?.abort();
       stopSpeaking();
     };
@@ -76,6 +80,19 @@ export function App() {
     }
   }
 
+  function finishListeningAndRun() {
+    const text = `${finalSpeechRef.current} ${interimSpeechRef.current}`.replace(/\s+/g, ' ').trim();
+    setInterim('');
+    interimSpeechRef.current = '';
+    if (text) {
+      setTranscript(text);
+      void runTranscript(text);
+      return;
+    }
+    setPhase('idle');
+    setError('No speech captured. Try again, or type in the transcript box.');
+  }
+
   function startListening() {
     setError(null);
     stopSpeaking();
@@ -86,34 +103,49 @@ export function App() {
       return;
     }
     recognitionRef.current = recognition;
+    finalSpeechRef.current = '';
+    interimSpeechRef.current = '';
+    shouldAutoRunRef.current = true;
     setInterim('');
     setPhase('listening');
 
     recognition.onresult = (event) => {
-      let finalText = '';
+      let finalChunk = '';
       let interimText = '';
       for (let i = event.resultIndex; i < event.results.length; i += 1) {
         const result = event.results[i];
-        if (result.isFinal) finalText += result[0]?.transcript ?? '';
-        else interimText += result[0]?.transcript ?? '';
+        const piece = result[0]?.transcript ?? '';
+        if (result.isFinal) finalChunk += piece;
+        else interimText += piece;
       }
-      if (interimText) setInterim(interimText);
-      if (finalText.trim()) {
-        setTranscript(finalText.trim());
+      if (finalChunk) {
+        finalSpeechRef.current = `${finalSpeechRef.current} ${finalChunk}`.replace(/\s+/g, ' ').trim();
+        setTranscript(finalSpeechRef.current);
+        interimSpeechRef.current = '';
         setInterim('');
+      } else {
+        interimSpeechRef.current = interimText;
+        setInterim(interimText);
       }
     };
 
     recognition.onerror = (event) => {
-      setPhase('idle');
-      setError(event.error ? `Mic error: ${event.error}` : 'Mic error');
+      // "no-speech" / "aborted" still end via onend; only hard-fail other errors.
+      if (event.error && event.error !== 'no-speech' && event.error !== 'aborted') {
+        shouldAutoRunRef.current = false;
+        setPhase('idle');
+        setError(`Mic error: ${event.error}`);
+      }
     };
 
     recognition.onend = () => {
-      setPhase((current) => (current === 'listening' ? 'idle' : current));
-      setInterim('');
-      const latest = (recognition as SpeechRecognition & { _final?: string })._final;
-      void latest;
+      recognitionRef.current = null;
+      if (!shouldAutoRunRef.current) {
+        setPhase((current) => (current === 'listening' ? 'idle' : current));
+        return;
+      }
+      // SpeechRecognition ends when you pause — auto-run the captured transcript.
+      finishListeningAndRun();
     };
 
     recognition.start();
@@ -121,16 +153,11 @@ export function App() {
 
   function stopListeningAndRun() {
     const recognition = recognitionRef.current;
+    shouldAutoRunRef.current = true;
     if (!recognition) {
-      void runTranscript(transcript);
+      finishListeningAndRun();
       return;
     }
-    recognition.onend = () => {
-      setPhase('idle');
-      const text = (interim || transcript).trim();
-      if (interim) setTranscript(interim);
-      void runTranscript(text || transcript);
-    };
     recognition.stop();
   }
 
@@ -184,7 +211,7 @@ export function App() {
                 onClick={startListening}
                 disabled={!speechSupported || phase === 'processing' || phase === 'speaking'}
               >
-                Hold to talk — click to listen
+                Click to listen
               </button>
             )}
             <button
