@@ -1,4 +1,6 @@
 export { heuristicIntent } from './heuristic.js';
+export { normalizeIntent, mentionedComponent } from './normalize.js';
+
 export {
   getOllamaConfig,
   getPlannerSetting,

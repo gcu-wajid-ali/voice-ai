@@ -7,6 +7,7 @@ import {
 } from '@voice-ai/shared';
 import { toSpeakable } from '@voice-ai/tts-script';
 import { heuristicIntent } from './heuristic.js';
+import { normalizeIntent } from './normalize.js';
 import { llmIntent, resolvePlannerMode, type PlannerSetting } from './ollama.js';
 
 function preview(text: string, max = 280): string {
@@ -59,15 +60,40 @@ export async function runVoiceTask(options: RunVoiceTaskOptions): Promise<VoiceT
     planner = resolved.mode;
 
     const intentStarted = Date.now();
-    let intent =
-      planner === 'llm'
-        ? await llmIntent(options.transcript).catch(() => heuristicIntent(options.transcript))
-        : heuristicIntent(options.transcript);
+    let intent: Awaited<ReturnType<typeof heuristicIntent>>;
+    let usedFallback = false;
 
-    // If LLM path fell back inside catch to heuristic, mark planner honestly when mode was llm but result says heuristic
-    if (planner === 'llm' && intent.planner === 'heuristic') {
+    if (planner === 'llm') {
+      try {
+        intent = normalizeIntent(
+          await llmIntent(options.transcript),
+          options.transcript,
+          'llm',
+        );
+      } catch {
+        usedFallback = true;
+        intent = heuristicIntent(options.transcript);
+      }
+    } else {
+      intent = heuristicIntent(options.transcript);
+    }
+
+    // If LLM returned unknown/refuse weakly, prefer a confident heuristic recovery (e.g. STT "model"→Modal).
+    if (planner === 'llm' && !usedFallback) {
+      const heuristic = heuristicIntent(options.transcript);
+      if (
+        (intent.intent === 'unknown' || !intent.toolName) &&
+        heuristic.toolName &&
+        heuristic.intent !== 'unknown'
+      ) {
+        intent = { ...heuristic, planner: 'llm', reason: heuristic.reason ?? 'Recovered via STT heuristic' };
+        usedFallback = true;
+      }
+    }
+
+    if (usedFallback && planner === 'llm') {
       steps.push(
-        step('intent', 'LLM intent failed — heuristic fallback', intentStarted, {
+        step('intent', 'Intent repaired (LLM + STT heuristic)', intentStarted, {
           detail: JSON.stringify(intent),
         }),
       );

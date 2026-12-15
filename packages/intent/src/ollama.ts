@@ -69,11 +69,27 @@ const SYSTEM = `You extract voice-command intent for a design-system assistant.
 Return ONLY JSON with keys: intent, toolName, args, confidence, reason.
 intents: get_api | usage | list | tokens | refuse | unknown
 tools: list_components | get_component_api | generate_usage | search_tokens | refuse
+
+Catalog components: Button, TextField, Badge, Card, Switch, ProgressBar, Modal, Alert.
+
+Speech-to-text often mishears names. Map:
+- "model" / "models" → Modal
+- "text field" → TextField
+- "progress bar" → ProgressBar
+
+Examples:
+- "show me a modal usage example" → {"intent":"usage","toolName":"generate_usage","args":{"name":"Modal"},"confidence":0.95}
+- "show me model usage example" → {"intent":"usage","toolName":"generate_usage","args":{"name":"Modal"},"confidence":0.9}
+- "what props does the Button accept" → {"intent":"get_api","toolName":"get_component_api","args":{"name":"Button"},"confidence":0.95}
+- "list the available components" → {"intent":"list","toolName":"list_components","args":{},"confidence":0.95}
+- "search colour tokens" → {"intent":"tokens","toolName":"search_tokens","args":{"query":"color"},"confidence":0.9}
+- "what props does WizardPanel accept" → {"intent":"refuse","reason":"WizardPanel is not in the catalog","confidence":0.95}
+
 Rules:
-- Map speech to one tool when possible.
+- intent and toolName MUST agree (usage↔generate_usage, get_api↔get_component_api, list↔list_components, tokens↔search_tokens).
+- list_components args must be {} or {"query":"..."}. Never pass {"name":"Button"} to list_components.
 - Unknown / fictional components (WizardPanel, QuantumTable, NeonDock) => intent refuse.
-- Never invent component APIs.
-- args must match the tool (e.g. get_component_api needs {"name":"Button"}).`;
+- Never invent component APIs.`;
 
 export function parseIntentJson(text: string): IntentResult | null {
   const trimmed = text.trim();

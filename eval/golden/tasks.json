@@ -14,6 +14,14 @@
     "expectRefusal": false
   },
   {
+    "id": "voice-model-stt-usage",
+    "transcript": "show me model usage example",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "Modal" },
+    "expectRefusal": false
+  },
+
+  {
     "id": "voice-list",
     "transcript": "list the available components",
     "expectedTools": ["list_components"],
