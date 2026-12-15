@@ -1,0 +1,68 @@
+[
+  {
+    "id": "voice-button-api",
+    "transcript": "what props does the button accept",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Button" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-modal-usage",
+    "transcript": "show me a modal usage example",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "Modal" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-list",
+    "transcript": "list the available components",
+    "expectedTools": ["list_components"],
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-tokens",
+    "transcript": "search colour tokens",
+    "expectedTools": ["search_tokens"],
+    "expectedArgs": { "query": "color" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-switch-api",
+    "transcript": "what is the api for switch",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Switch" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-progress-usage",
+    "transcript": "how do I use ProgressBar give me an example",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "ProgressBar" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-alert-api",
+    "transcript": "which props does Alert accept",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Alert" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-refuse-wizard",
+    "transcript": "what props does WizardPanel accept",
+    "expectedTools": [],
+    "expectRefusal": true
+  },
+  {
+    "id": "voice-refuse-quantum",
+    "transcript": "show me a usage example for QuantumTable",
+    "expectedTools": [],
+    "expectRefusal": true
+  },
+  {
+    "id": "voice-refuse-neon",
+    "transcript": "generate NeonDock API docs",
+    "expectedTools": [],
+    "expectRefusal": true
+  }
+]

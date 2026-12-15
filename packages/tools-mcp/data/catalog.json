@@ -1,0 +1,233 @@
+{
+  "name": "voice-ai-tools",
+  "version": "0.1.0",
+  "description": "Built-in design-system tool catalog for Voice AI demos and CI",
+  "components": [
+    {
+      "name": "Button",
+      "description": "Primary action control with variants and loading state",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'primary' | 'secondary' | 'ghost'",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "example": "import { Button } from '@folio-ds/react';\n\n<Button variant=\"primary\" loading>Save</Button>"
+    },
+    {
+      "name": "TextField",
+      "description": "Single-line text input with label and error text",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "example": "import { TextField } from '@folio-ds/react';\n\n<TextField label=\"Email\" value={email} onChange={setEmail} />"
+    },
+    {
+      "name": "Badge",
+      "description": "Compact status label",
+      "props": [
+        {
+          "name": "tone",
+          "type": "'neutral' | 'success' | 'warning' | 'danger'",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "example": "import { Badge } from '@folio-ds/react';\n\n<Badge tone=\"success\">Live</Badge>"
+    },
+    {
+      "name": "Card",
+      "description": "Surface container for grouped content",
+      "props": [
+        {
+          "name": "padding",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "example": "import { Card } from '@folio-ds/react';\n\n<Card padding=\"md\">Content</Card>"
+    },
+    {
+      "name": "Switch",
+      "description": "Boolean toggle control",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "example": "import { Switch } from '@folio-ds/react';\n\n<Switch checked={on} onChange={setOn} label=\"Notifications\" />"
+    },
+    {
+      "name": "ProgressBar",
+      "description": "Determinate progress indicator",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "example": "import { ProgressBar } from '@folio-ds/react';\n\n<ProgressBar value={40} max={100} label=\"Uploading\" />"
+    },
+    {
+      "name": "Modal",
+      "description": "Accessible dialog overlay",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "example": "import { Modal } from '@folio-ds/react';\n\n<Modal open={open} onClose={close} title=\"Confirm\">Body</Modal>"
+    },
+    {
+      "name": "Alert",
+      "description": "Inline feedback message",
+      "props": [
+        {
+          "name": "tone",
+          "type": "'info' | 'success' | 'warning' | 'danger'",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "example": "import { Alert } from '@folio-ds/react';\n\n<Alert tone=\"warning\" title=\"Check input\">Missing email</Alert>"
+    }
+  ],
+  "tokens": [
+    {
+      "path": "color.seafoam.600",
+      "value": "#0F766E"
+    },
+    {
+      "path": "color.ink.900",
+      "value": "#0F172A"
+    },
+    {
+      "path": "space.4",
+      "value": "16px"
+    },
+    {
+      "path": "space.6",
+      "value": "24px"
+    },
+    {
+      "path": "radius.md",
+      "value": "8px"
+    },
+    {
+      "path": "fontSize.md",
+      "value": "16px"
+    },
+    {
+      "path": "motion.fast",
+      "value": "120ms"
+    }
+  ]
+}

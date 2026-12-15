@@ -1,0 +1,24 @@
+{
+  "name": "voice-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Voice AI agent — speak a task, Ollama extracts intent, MCP tools run, answer is spoken back · TypeScript, Web Speech, Express, Zod",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @voice-ai/shared && npm run build -w @voice-ai/tools-mcp && npm run build -w @voice-ai/mcp-host && npm run build -w @voice-ai/tts-script && npm run build -w @voice-ai/intent && npm run build -w @voice-ai/api && npm run build -w @voice-ai/web",
+    "test": "npm run test -w @voice-ai/intent && npm run test -w @voice-ai/tts-script",
+    "typecheck": "npm run typecheck -w @voice-ai/shared && npm run typecheck -w @voice-ai/tools-mcp && npm run typecheck -w @voice-ai/mcp-host && npm run typecheck -w @voice-ai/tts-script && npm run typecheck -w @voice-ai/intent && npm run typecheck -w @voice-ai/api",
+    "eval": "npm run build && node ./scripts/run-eval.mjs",
+    "dev:api": "npm run dev -w @voice-ai/api",
+    "dev:web": "npm run dev -w @voice-ai/web",
+    "start": "npm run start -w @voice-ai/api"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Wajid Ali"
+}
