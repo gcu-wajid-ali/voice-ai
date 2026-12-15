@@ -32,6 +32,10 @@ Speak → SpeechRecognition (STT)
      → trace UI
 ```
 
+### UI preview
+
+![Voice AI — speak a task, trace intent and MCP tool calls, hear the answer](./docs/images/voice-ai-ui.png)
+
 ## Quick start
 
 ```bash
