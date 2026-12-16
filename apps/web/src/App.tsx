@@ -56,7 +56,7 @@ export function App() {
     if (phase === 'listening') return 'Listening';
     if (phase === 'processing') return 'Understanding';
     if (phase === 'speaking') return 'Speaking';
-    return 'Ready';
+    return 'On air';
   }, [phase]);
 
   async function runTranscript(text: string) {
@@ -181,24 +181,29 @@ export function App() {
 
   return (
     <div className="page">
-      <header className="hero">
-        <p className="brand">Voice AI</p>
-        <h1>Speak a task. Hear the answer.</h1>
-        <p className="lede">
-          Local voice loop: speech in, Ollama intent, MCP tools, spoken grounded reply. Use Chrome or
-          Edge and allow the microphone.
-        </p>
-      </header>
+      <section className="stage" aria-label="Voice stage">
+        <header className="hero">
+          <div className="brand-row">
+            <span className="brand-mark" aria-hidden="true" />
+            <p className="brand">Voice AI</p>
+          </div>
+          <h1>Signal stage for spoken tasks.</h1>
+          <p className="lede">
+            Local voice loop: speech in, Ollama intent, MCP tools, grounded reply out loud. Use
+            Chrome or Edge and allow the microphone.
+          </p>
+        </header>
 
-      <main className="layout">
-        <section className="panel voice">
+        <div className="orb-wrap">
           <div className={`orb phase-${phase}`} aria-hidden="true">
             <span />
             <span />
             <span />
           </div>
-          <p className="phase">{phaseLabel}</p>
+        </div>
+        <p className="phase">{phaseLabel}</p>
 
+        <div className="stage-controls">
           <div className="mic-row">
             {phase === 'listening' ? (
               <button type="button" className="mic stop" onClick={stopListeningAndRun}>
@@ -211,7 +216,7 @@ export function App() {
                 onClick={startListening}
                 disabled={!speechSupported || phase === 'processing' || phase === 'speaking'}
               >
-                Click to listen
+                Open mic
               </button>
             )}
             <button
@@ -226,18 +231,22 @@ export function App() {
               {muted ? 'Unmute TTS' : 'Mute TTS'}
             </button>
           </div>
-
           {!speechSupported ? (
             <p className="error">Speech recognition is unavailable in this browser.</p>
           ) : null}
+        </div>
+      </section>
 
+      <main className="layout">
+        <section className="panel transcript-panel">
+          <h2>Input</h2>
           <form onSubmit={onSubmit} className="transcript-form">
             <label htmlFor="transcript">Transcript</label>
             <textarea
               id="transcript"
               value={interim ? `${transcript} ${interim}`.trim() : transcript}
               onChange={(event) => setTranscript(event.target.value)}
-              rows={3}
+              rows={4}
             />
             <div className="examples">
               {EXAMPLES.map((example) => (
@@ -283,7 +292,9 @@ export function App() {
             </span>
           </div>
           {!run ? (
-            <p className="empty">Listen or run a transcript to see listen → intent → tool → speak.</p>
+            <p className="empty">
+              Open the mic or run a transcript to see listen → intent → tool → speak.
+            </p>
           ) : (
             <>
               <p className="meta">
