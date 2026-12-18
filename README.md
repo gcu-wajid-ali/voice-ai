@@ -32,6 +32,33 @@ Speak → SpeechRecognition (STT)
      → trace UI
 ```
 
+### Shared architecture (with Agent Bench)
+
+Voice AI and [Agent Bench](https://github.com/gcu-wajid-ali/agent-bench) share the same tool loop (API → Ollama or heuristic → MCP → traces/evals). The UIs stay distinct: Voice AI is a dark signal voice surface; Agent Bench is a blueprint / flight-recorder lab.
+
+![Shared architecture — Agent Bench & Voice AI](./docs/images/shared-architecture.png)
+
+```mermaid
+flowchart TB
+  AB["Agent Bench UI<br/>text prompt · blueprint lab"]
+  VA["Voice AI UI<br/>STT mic · dark signal"]
+  API["Express API"]
+  LLM["Ollama LLM"]
+  HEUR["Heuristic fallback"]
+  MCP["MCP host"]
+  TOOLS["MCP tools<br/>built-in or Folio DS"]
+  EVAL["Traces · Graders · golden evals"]
+
+  AB --> API
+  VA --> API
+  API --> LLM
+  API --> HEUR
+  LLM --> MCP
+  HEUR --> MCP
+  MCP --> TOOLS
+  TOOLS --> EVAL
+```
+
 ### UI preview
 
 ![Voice AI — speak a task, trace intent and MCP tool calls, hear the answer](./docs/images/voice-ai-ui.png)
