@@ -198,6 +198,362 @@
         }
       ],
       "example": "import { Alert } from '@folio-ds/react';\n\n<Alert tone=\"warning\" title=\"Check input\">Missing email</Alert>"
+    },
+    {
+      "name": "IconButton",
+      "description": "Compact icon-only button with an accessible label",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "example": "import { IconButton } from '@folio-ds/react';\n\n<IconButton label=\"More actions\">⋯</IconButton>"
+    },
+    {
+      "name": "TextArea",
+      "description": "Labeled multiline text input",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "example": "import { TextArea } from '@folio-ds/react';\n\n<TextArea label=\"Notes\" placeholder=\"Add context…\" />"
+    },
+    {
+      "name": "SearchField",
+      "description": "Search input with a leading affordance",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "example": "import { SearchField } from '@folio-ds/react';\n\n<SearchField placeholder=\"Find components\" />"
+    },
+    {
+      "name": "Chip",
+      "description": "Selectable or removable compact tag",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "required": false
+        }
+      ],
+      "example": "import { Chip } from '@folio-ds/react';\n\n<Chip selected>TypeScript</Chip>"
+    },
+    {
+      "name": "Checkbox",
+      "description": "Boolean checkbox with label",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "example": "import { Checkbox } from '@folio-ds/react';\n\n<Checkbox label=\"Remember me\" />"
+    },
+    {
+      "name": "Radio",
+      "description": "Radio option within a named group",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "example": "import { Radio } from '@folio-ds/react';\n\n<Radio name=\"plan\" value=\"pro\" label=\"Pro\" />"
+    },
+    {
+      "name": "Avatar",
+      "description": "User image or initials fallback",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false
+        }
+      ],
+      "example": "import { Avatar } from '@folio-ds/react';\n\n<Avatar name=\"Wajid Ali\" />"
+    },
+    {
+      "name": "Spinner",
+      "description": "Indeterminate loading indicator",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false
+        }
+      ],
+      "example": "import { Spinner } from '@folio-ds/react';\n\n<Spinner size=\"md\" />"
+    },
+    {
+      "name": "Skeleton",
+      "description": "Placeholder shimmer for loading content",
+      "props": [
+        {
+          "name": "width",
+          "type": "string | number",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "string | number",
+          "required": false
+        }
+      ],
+      "example": "import { Skeleton } from '@folio-ds/react';\n\n<Skeleton width={240} height={16} />"
+    },
+    {
+      "name": "Divider",
+      "description": "Horizontal or vertical separator",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "required": false
+        }
+      ],
+      "example": "import { Divider } from '@folio-ds/react';\n\n<Divider />"
+    },
+    {
+      "name": "ListItem",
+      "description": "Row with title, subtitle, and optional press action",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "example": "import { ListItem } from '@folio-ds/react';\n\n<ListItem title=\"Storybook\" subtitle=\"Docs build\" />"
+    },
+    {
+      "name": "Tabs",
+      "description": "Tab list for switching related views",
+      "props": [
+        {
+          "name": "items",
+          "type": "TabItem[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(id: string) => void",
+          "required": true
+        }
+      ],
+      "example": "import { Tabs } from '@folio-ds/react';\n\n<Tabs items={items} value={tab} onValueChange={setTab} />"
+    },
+    {
+      "name": "Slider",
+      "description": "Range input for numeric values",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "required": true
+        }
+      ],
+      "example": "import { Slider } from '@folio-ds/react';\n\n<Slider label=\"Volume\" value={40} onChange={setVolume} />"
+    },
+    {
+      "name": "Select",
+      "description": "Labeled native select with hint and error support",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "SelectOption[]",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "example": "import { Select } from '@folio-ds/react';\n\n<Select label=\"Role\" options={[{ value: 'eng', label: 'Engineer' }]} />"
+    },
+    {
+      "name": "Toast",
+      "description": "Ephemeral feedback via ToastProvider and useToast",
+      "props": [
+        {
+          "name": "message",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "tone",
+          "type": "'info' | 'success' | 'warning' | 'danger'",
+          "required": false
+        }
+      ],
+      "example": "import { ToastProvider, useToast } from '@folio-ds/react';\n\ntoast({ message: 'Saved.', tone: 'success' });"
+    },
+    {
+      "name": "Tooltip",
+      "description": "Hover/focus tooltip on web; caption under the trigger on native",
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactElement",
+          "required": true
+        }
+      ],
+      "example": "import { Tooltip, IconButton } from '@folio-ds/react';\n\n<Tooltip content=\"Edit\"><IconButton label=\"Edit\">✎</IconButton></Tooltip>"
+    },
+    {
+      "name": "Accordion",
+      "description": "Collapsible sections with single or multiple open panels",
+      "props": [
+        {
+          "name": "items",
+          "type": "AccordionItem[]",
+          "required": true
+        },
+        {
+          "name": "defaultOpenIds",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "allowMultiple",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "example": "import { Accordion } from '@folio-ds/react';\n\n<Accordion items={[{ id: 'tokens', title: 'Tokens', content: 'Shared scales.' }]} />"
+    },
+    {
+      "name": "EmptyState",
+      "description": "Placeholder for empty lists or search results, with optional action",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "example": "import { EmptyState, Button } from '@folio-ds/react';\n\n<EmptyState title=\"No matches\" description=\"Try another search.\" action={<Button>Clear filters</Button>} />"
     }
   ],
   "tokens": [

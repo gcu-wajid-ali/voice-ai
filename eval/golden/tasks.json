@@ -56,6 +56,20 @@
     "expectRefusal": false
   },
   {
+    "id": "voice-accordion-api",
+    "transcript": "what props does Accordion accept",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Accordion" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-emptystate-usage",
+    "transcript": "show me an empty state usage example",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "EmptyState" },
+    "expectRefusal": false
+  },
+  {
     "id": "voice-refuse-wizard",
     "transcript": "what props does WizardPanel accept",
     "expectedTools": [],

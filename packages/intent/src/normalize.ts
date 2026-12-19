@@ -22,6 +22,11 @@ const KNOWN = [
   'ListItem',
   'Tabs',
   'Slider',
+  'Select',
+  'Toast',
+  'Tooltip',
+  'Accordion',
+  'EmptyState',
 ] as const;
 
 const FICTIONAL = ['WizardPanel', 'QuantumTable', 'NeonDock'] as const;
@@ -39,10 +44,12 @@ const STT_ALIASES: Record<string, string> = {
   listitem: 'ListItem',
   'list item': 'ListItem',
   'icon button': 'IconButton',
+  'empty state': 'EmptyState',
+  emptystate: 'EmptyState',
 };
 
 const COMPONENT_PATTERN =
-  /\b(Button|TextField|Badge|Card|Switch|ProgressBar|Modal|Alert|IconButton|TextArea|SearchField|Chip|Checkbox|Radio|Avatar|Spinner|Skeleton|Divider|ListItem|Tabs|Slider|WizardPanel|QuantumTable|NeonDock)\b/i;
+  /\b(Button|TextField|Badge|Card|Switch|ProgressBar|Modal|Alert|IconButton|TextArea|SearchField|Chip|Checkbox|Radio|Avatar|Spinner|Skeleton|Divider|ListItem|Tabs|Slider|Select|Toast|Tooltip|Accordion|EmptyState|WizardPanel|QuantumTable|NeonDock)\b/i;
 
 export function capitaliseComponent(name: string): string {
   const known = KNOWN.find((item) => item.toLowerCase() === name.toLowerCase());

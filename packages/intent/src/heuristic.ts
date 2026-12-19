@@ -21,7 +21,7 @@ export function heuristicIntent(transcript: string): IntentResult {
     };
   } else if (
     /\b(token|tokens|colour|color|spacing|radius|typography)\b/i.test(text) &&
-    !/\b(component|button|field|modal|model|badge|switch|progress|alert)\b/i.test(text)
+    !/\b(component|button|field|modal|model|badge|switch|progress|alert|accordion|empty|select|tooltip|toast)\b/i.test(text)
   ) {
     const queryMatch = text.match(/\b(color|colour|space|radius|font|motion|seafoam|ink)\b/i);
     const query = (queryMatch?.[1] ?? 'color').toLowerCase();
