@@ -70,6 +70,34 @@
     "expectRefusal": false
   },
   {
+    "id": "voice-breadcrumbs-api",
+    "transcript": "what props does breadcrumbs accept",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Breadcrumbs" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-pagination-usage",
+    "transcript": "show me a pagination usage example",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "Pagination" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-segmentedcontrol-api",
+    "transcript": "what props does the segmented control accept",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "SegmentedControl" },
+    "expectRefusal": false
+  },
+  {
+    "id": "voice-stepper-usage",
+    "transcript": "show me a stepper usage example",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "Stepper" },
+    "expectRefusal": false
+  },
+  {
     "id": "voice-refuse-wizard",
     "transcript": "what props does WizardPanel accept",
     "expectedTools": [],

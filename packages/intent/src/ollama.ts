@@ -70,12 +70,14 @@ Return ONLY JSON with keys: intent, toolName, args, confidence, reason.
 intents: get_api | usage | list | tokens | refuse | unknown
 tools: list_components | get_component_api | generate_usage | search_tokens | refuse
 
-Catalog components: Button, TextField, Badge, Card, Switch, ProgressBar, Modal, Alert, Select, Toast, Tooltip, Accordion, EmptyState.
+Catalog components: Button, TextField, Badge, Card, Switch, ProgressBar, Modal, Alert, Select, Toast, Tooltip, Accordion, EmptyState, Breadcrumbs, Pagination, SegmentedControl, Stepper.
 
 Speech-to-text often mishears names. Map:
 - "model" / "models" → Modal
 - "text field" → TextField
 - "progress bar" → ProgressBar
+- "bread crumbs" / "breadcrumb" → Breadcrumbs
+- "segmented control" → SegmentedControl
 
 Examples:
 - "show me a modal usage example" → {"intent":"usage","toolName":"generate_usage","args":{"name":"Modal"},"confidence":0.95}

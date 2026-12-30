@@ -554,6 +554,104 @@
         }
       ],
       "example": "import { EmptyState, Button } from '@folio-ds/react';\n\n<EmptyState title=\"No matches\" description=\"Try another search.\" action={<Button>Clear filters</Button>} />"
+    },
+    {
+      "name": "Breadcrumbs",
+      "description": "Trail of links to parent pages; the last item is the current page",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "required": true
+        },
+        {
+          "name": "separator",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "example": "import { Breadcrumbs } from '@folio-ds/react';\n\n<Breadcrumbs items={[{ id: 'home', label: 'Home', href: '/' }, { id: 'colour', label: 'Colour' }]} />"
+    },
+    {
+      "name": "Pagination",
+      "description": "Page navigation with previous/next buttons and a condensed page range with ellipses",
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "pageCount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "required": true
+        },
+        {
+          "name": "siblingCount",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "example": "import { Pagination } from '@folio-ds/react';\n\n<Pagination page={page} pageCount={20} onPageChange={setPage} />"
+    },
+    {
+      "name": "SegmentedControl",
+      "description": "Single choice from a small set of options shown as joined buttons, with arrow-key support on web",
+      "props": [
+        {
+          "name": "options",
+          "type": "SegmentedControlOption[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "example": "import { SegmentedControl } from '@folio-ds/react';\n\n<SegmentedControl aria-label=\"Range\" value={range} onValueChange={setRange} options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }]} />"
+    },
+    {
+      "name": "Stepper",
+      "description": "Progress through a multi-step flow with completed, current, and upcoming steps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "StepperStep[]",
+          "required": true
+        },
+        {
+          "name": "activeStep",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "required": false
+        }
+      ],
+      "example": "import { Stepper } from '@folio-ds/react';\n\n<Stepper activeStep={1} steps={[{ id: 'account', label: 'Account' }, { id: 'review', label: 'Review' }]} />"
     }
   ],
   "tokens": [

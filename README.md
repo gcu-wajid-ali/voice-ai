@@ -112,6 +112,8 @@ npm run dev:web    # http://localhost:5174 — allow microphone
 - “Show me a Modal usage example”
 - “What props does Accordion accept?”
 - “Show me an EmptyState usage example”
+- “What props does the segmented control accept?”
+- “Show me a Pagination usage example”
 - “List the available components”
 - “Search colour tokens”
 - “What props does WizardPanel accept?” → refuse
